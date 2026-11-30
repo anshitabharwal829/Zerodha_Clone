@@ -1,0 +1,13 @@
+{
+  "name": "zerodha-clone-server",
+  "private": true,
+  "scripts": {
+    "dev": "node --watch index.js",
+    "start": "node index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mongoose": "^8.0.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "zerodha-clone",
+  "private": true,
+  "scripts": {
+    "setup": "npm install --prefix server && npm install --prefix client",
+    "db": "mkdir -p .data/db && mongod --dbpath .data/db --bind_ip 127.0.0.1 --port 27017 --quiet --logpath .data/mongod.log",
+    "server": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "dev": "npm run server & npm run client & wait",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server",
+    "test": "npm test --prefix server && npm test --prefix client"
+  }
+}

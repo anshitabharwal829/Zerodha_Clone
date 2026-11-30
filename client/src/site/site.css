@@ -1,0 +1,14 @@
+.site { --accent: #387ed1; }
+.site img { max-width: 100%; height: auto; }
+.site .btn-primary { --bs-btn-bg: var(--accent); --bs-btn-border-color: var(--accent); }
+.site .nav-link.active { color: var(--accent); font-weight: 600; }
+#supportHero { background: linear-gradient(120deg, #2f6fbd, #4c9be8); color: #fff; }
+.lift { transition: transform 0.2s, box-shadow 0.2s; }
+.lift:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,0.1); }
+.fade-in { animation: fade-in 0.35s ease-out; }
+@keyframes fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fade-in { animation: none; } .lift { transition: none; } }
+@media (max-width: 767px) {
+  .site .row > [class^="col-"] { flex: 0 0 100%; max-width: 100%; }
+  .site .p-5 { padding: 1.25rem !important; }
+}
