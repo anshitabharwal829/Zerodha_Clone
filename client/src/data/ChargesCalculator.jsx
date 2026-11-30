@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { charges } from "./charges";
 import { fmt } from "./format";
 import "./calculator.css";
+import StackBar from "./StackBar";
 
 const LINES = [
   ["turnover", "Turnover"], ["brokerage", "Brokerage"], ["stt", "STT"],
@@ -33,6 +34,12 @@ function ChargesCalculator() {
           </label>
         ))}
       </div>
+      <p className="calculator-caption">Where the charges go</p>
+      <StackBar
+        label="Breakdown of total charges"
+        parts={[["brokerage", "Brokerage"], ["stt", "STT"], ["exchange", "Exchange"], ["gst", "GST"], ["stamp", "Stamp"], ["sebi", "SEBI"]]
+          .map(([key, label], i) => ({ label, value: result[key], color: `var(--s${i + 1})`, text: `₹${fmt(result[key])}` }))}
+      />
       <dl>
         {LINES.map(([key, label]) => (
           <div key={key} className={key === "total" || key === "net" ? "strong" : ""}>

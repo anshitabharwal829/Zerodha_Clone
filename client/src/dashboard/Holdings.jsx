@@ -1,12 +1,13 @@
 import React, { useContext } from "react";
 
 import { VerticalGraph } from "./VerticalGraph";
+import { DivergingBars, Sparkline } from "./viz";
 import SortableTable from "./SortableTable";
 import GeneralContext from "./GeneralContext";
 import { useData } from "./DataContext";
 import { downloadCsv, fmt, signed, tone, value } from "../data/format";
 
-const Holdings = () => {
+const Holdings = ({ theme }) => {
   const { state, quotes } = useData();
   const { openOrderWindow, openStockWindow } = useContext(GeneralContext);
   const h = value(state.holdings, quotes);
@@ -20,6 +21,7 @@ const Holdings = () => {
     { key: "pnl", label: "P&L", render: (r) => signed(r.pnl), className: (r) => tone(r.pnl) },
     { key: "net", label: "Net chg.", render: (r) => `${signed(r.net)}%`, className: (r) => tone(r.net) },
     { key: "day", label: "Day chg.", render: (r) => `${signed(r.day)}%`, className: (r) => tone(r.day) },
+    { key: "trend", label: "Trend", render: (r) => <Sparkline points={quotes[r.name].spark} up={r.day >= 0} /> },
     {
       key: "_id",
       label: "",
@@ -32,9 +34,12 @@ const Holdings = () => {
     },
   ];
 
+  // Chart.js draws on canvas, so it needs the hex values of --s1 / --s2.
+  const [first, second] = theme === "dark" ? ["#338ced", "#e76624"] : ["#257de0", "#f47230"];
+  const series = (label, key, color) => ({ label, data: h.rows.map((r) => Number(r[key].toFixed(2))), backgroundColor: color, borderRadius: 4 });
   const bars = {
     labels: h.rows.map((r) => r.name),
-    datasets: [{ label: "P&L", data: h.rows.map((r) => Number(r.pnl.toFixed(2))), backgroundColor: h.rows.map((r) => (r.pnl >= 0 ? "#26a269" : "#e5484d")) }],
+    datasets: [series("Invested", "invested", first), series("Current value", "current", second)],
   };
 
   return (
@@ -54,7 +59,18 @@ const Holdings = () => {
       </div>
 
       <SortableTable columns={columns} rows={h.rows} rowKey="name" />
-      {h.rows.length > 0 && <VerticalGraph data={bars} />}
+      {h.rows.length > 0 && (
+        <div className="split">
+          <section className="card-k wide">
+            <h6>Invested vs current value (₹)</h6>
+            <VerticalGraph data={bars} />
+          </section>
+          <section className="card-k">
+            <h6>P&L by holding (₹)</h6>
+            <DivergingBars rows={[...h.rows].sort((a, b) => b.pnl - a.pnl).map((r) => ({ label: r.name, value: r.pnl }))} />
+          </section>
+        </div>
+      )}
     </>
   );
 };

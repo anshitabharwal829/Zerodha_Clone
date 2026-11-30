@@ -16,9 +16,9 @@ export const options = {
   responsive: true,
   maintainAspectRatio: false,
   animation: false,
+  interaction: { intersect: false, mode: "index" },
   plugins: {
-    legend: { display: false },
-    title: { display: true, text: "P&L by holding (₹)" },
+    legend: { position: "top", labels: { boxWidth: 10 } },
   },
 };
 

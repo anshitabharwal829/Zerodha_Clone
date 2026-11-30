@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
 import SortableTable from "./SortableTable";
+import StackBar from "../data/StackBar";
 import { useData } from "./DataContext";
 import { api } from "../data/api";
 import { downloadCsv, fmt } from "../data/format";
@@ -54,6 +55,28 @@ const Orders = () => {
           downloadCsv("orders.csv", ["Time", "Side", "Instrument", "Product", "Type", "Qty", "Price", "Status", "Reason"],
             rows.map((o) => [o.createdAt, o.mode, o.name, o.product, o.type, o.qty, o.price, o.status, o.reason]))
         }>Download CSV</button>
+      </div>
+      <div className="cards">
+        <section className="card-k">
+          <h6>Orders by status</h6>
+          <StackBar
+            label="Orders by status"
+            parts={[["COMPLETE", "#0aac23"], ["PENDING", "#fbb315"], ["REJECTED", "#dc3c3d"], ["CANCELLED", "var(--other)"]].map(([status, color]) => {
+              const count = state.orders.filter((o) => o.status === status).length;
+              return { label: status.toLowerCase(), value: count, color, text: count };
+            })}
+          />
+        </section>
+        <section className="card-k">
+          <h6>Executed value: buy vs sell</h6>
+          <StackBar
+            label="Executed value, buy versus sell"
+            parts={[["BUY", "Bought", "var(--s1)"], ["SELL", "Sold", "var(--s2)"]].map(([mode, label, color]) => {
+              const total = state.orders.filter((o) => o.mode === mode && o.status === "COMPLETE").reduce((t, o) => t + o.qty * o.price, 0);
+              return { label, value: total, color, text: `₹${fmt(total)}` };
+            })}
+          />
+        </section>
       </div>
       <SortableTable columns={columns} rows={rows} rowKey="_id" />
     </>

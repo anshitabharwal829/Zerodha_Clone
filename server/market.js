@@ -31,12 +31,15 @@ function move(q) {
 Object.entries(BASE).forEach(([n, p]) => add(n, p, 0.004));
 Object.entries(INDEX_BASE).forEach(([n, p]) => add(n, p, 0.001));
 
-const view = ({ name, price, close }) => ({
+const SPARK = 45;
+
+const view = ({ name, price, close, history }) => ({
   name,
   price,
   close,
   change: round(price - close),
   percent: round(((price - close) / close) * 100),
+  spark: history.slice(-SPARK),
 });
 
 module.exports = {

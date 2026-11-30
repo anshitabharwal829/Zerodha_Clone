@@ -12,3 +12,15 @@
   .site .row > [class^="col-"] { flex: 0 0 100%; max-width: 100%; }
   .site .p-5 { padding: 1.25rem !important; }
 }
+
+.ticker { overflow: hidden; border-bottom: 1px solid #e5e9f0; background: #f8fafc; white-space: nowrap; font-size: 0.8rem; }
+.ticker-track { display: inline-flex; animation: ticker 60s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker-track span { padding: 7px 18px; }
+.ticker em { font-style: normal; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.feature-icon { width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center; font-size: 1.5rem; }
+.price-card { border-top-width: 4px; }
+.site .profit { color: #1f8a55; }
+.site .loss { color: #d13438; }
+@media (prefers-reduced-motion: reduce) { .ticker { overflow-x: auto; } .ticker-track { animation: none; } }

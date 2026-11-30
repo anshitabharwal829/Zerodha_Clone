@@ -4,6 +4,7 @@ import Dashboard from "./Dashboard";
 import TopBar from "./TopBar";
 import { DataProvider, useData } from "./DataContext";
 import { GeneralContextProvider } from "./GeneralContext";
+import "../data/palette.css";
 import "./dashboard.css";
 
 const Shell = () => {

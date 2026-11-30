@@ -13,6 +13,7 @@ const OPTIONS = {
   scales: { x: { display: false }, y: { grid: { color: "rgba(128,128,128,0.15)" } } },
 };
 
+/* Colours match --up / --down in dashboard.css. */
 export function LineChart({ points, up }) {
   const color = up ? "#26a269" : "#e5484d";
   const data = {

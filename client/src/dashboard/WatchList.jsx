@@ -4,6 +4,7 @@ import { BarChartOutlined, DeleteOutline, KeyboardArrowDown, KeyboardArrowUp } f
 
 import GeneralContext from "./GeneralContext";
 import { useData } from "./DataContext";
+import { Sparkline } from "./viz";
 import { api } from "../data/api";
 import { fmt, signed, tone } from "../data/format";
 
@@ -93,7 +94,8 @@ const WatchListItem = ({ stock }) => {
   return (
     <li tabIndex={0} onKeyDown={onKeyDown} onMouseEnter={(e) => e.currentTarget.focus({ preventScroll: true })}>
       <div className="item">
-        <span className={tone(stock.change)}>{stock.name}</span>
+        <span className={`symbol ${tone(stock.change)}`}>{stock.name}</span>
+        <Sparkline points={stock.spark} up={!down} width={56} height={22} />
         <div className="itemInfo">
           <span className="percent">{signed(stock.percent)}%</span>
           {down ? <KeyboardArrowDown className="loss" /> : <KeyboardArrowUp className="profit" />}

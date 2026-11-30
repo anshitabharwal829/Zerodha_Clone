@@ -1,6 +1,7 @@
 .kite {
   --bg: #ffffff; --panel: #fbfbfc; --card: #ffffff; --text: #333a45; --muted: #8a919d;
   --line: #e8eaee; --accent: #4184f3; --brand: #ff5722;
+  --up: #26a269; --down: #e5484d;
   height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text);
   font-size: 0.86rem; --bs-body-color: var(--text); --bs-heading-color: var(--text);
 }
@@ -58,7 +59,7 @@
 .card-k h3 { font-weight: 400; margin-bottom: 2px; font-size: 1.5rem; }
 .kite h3.profit { color: #26a269; } .kite h3.loss { color: #e5484d; }
 .data { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.doughnut { height: 300px; } .bar-chart { height: 280px; margin-top: 20px; } .line-chart { height: 240px; }
+.bar-chart { height: 280px; margin-top: 20px; } .line-chart { height: 240px; }
 
 .order-table { overflow-x: auto; }
 .order-table table { width: 100%; border-collapse: collapse; }
@@ -118,3 +119,43 @@
   .menus { order: 3; flex-basis: 100%; justify-content: space-between; gap: 12px; }
   .content { padding: 16px; }
 }
+
+/* Charts and graphics */
+.spark { display: block; flex: none; max-width: 100%; }
+.index-block { display: flex; align-items: center; gap: 10px; }
+.symbol { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.item { gap: 10px; }
+.tile { display: flex; flex-direction: column; }
+.tile > :nth-child(4) { margin-top: auto; }
+.chart-block { margin-top: 14px; }
+.scale-note { font-size: 0.72rem; margin: 8px 0 0 !important; }
+
+.donut { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
+.donut svg { width: 170px; }
+.donut circle { transition: stroke-width 0.15s; }
+.donut circle:hover { stroke-width: 22; }
+.donut-total { fill: var(--text); font-size: 11px; font-weight: 600; text-anchor: middle; }
+.donut-caption { fill: var(--muted); font-size: 8px; text-anchor: middle; }
+.donut ul { list-style: none; padding: 0; margin: 0; flex: 1; min-width: 140px; font-size: 0.76rem; }
+.donut li { display: flex; align-items: center; gap: 7px; padding: 2px 0; }
+.donut li i { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.donut li span { flex: 1; }
+
+.heatmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 2px; }
+.heatmap button { border: 0; border-radius: 4px; padding: 10px 4px; color: var(--text); display: flex; flex-direction: column; align-items: center; font-size: 0.72rem; }
+.heatmap button:hover, .heatmap button:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+
+.diverging-row { display: grid; grid-template-columns: 92px 1fr 64px; align-items: center; gap: 8px; padding: 3px 0; font-size: 0.75rem; }
+.diverging-row > span:last-child { text-align: right; }
+.diverging .track { position: relative; height: 10px; }
+.diverging .track::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--muted); opacity: 0.5; }
+.diverging i { position: absolute; top: 0; bottom: 0; transition: width 0.4s; }
+.diverging i.gain { left: 50%; background: var(--up); border-radius: 0 4px 4px 0; }
+.diverging i.fall { right: 50%; background: var(--down); border-radius: 4px 0 0 4px; }
+
+.gauge { width: 100%; max-width: 190px; margin: 4px auto 0; display: block; }
+.gauge path { fill: none; stroke-width: 10; stroke-linecap: round; }
+.gauge-track { stroke: color-mix(in srgb, var(--accent) 16%, var(--card)); }
+.gauge-fill { stroke: var(--accent); transition: stroke-dasharray 0.5s; }
+.gauge-value { fill: var(--text); font-size: 15px; font-weight: 600; text-anchor: middle; }
+.gauge-label { fill: var(--muted); font-size: 8px; text-anchor: middle; }

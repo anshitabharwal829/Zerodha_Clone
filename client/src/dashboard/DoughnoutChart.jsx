@@ -1,19 +1,53 @@
 import React from "react";
-import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
-import { Doughnut } from "react-chartjs-2";
+import { fmt } from "../data/format";
 
-ChartJS.register(ArcElement, Tooltip, Legend);
+const SLOTS = 7;
 
-const COLORS = ["#4184f3", "#ff7a45", "#26a269", "#f5c542", "#9b6bdf", "#e5619b", "#2bb7c4", "#8c9aae", "#a8c256", "#d1664a"];
+/** Largest holdings by money invested (stable between ticks), the rest as "Other". */
+function slices(rows) {
+  const ranked = [...rows].sort((a, b) => b.invested - a.invested);
+  const top = ranked.slice(0, SLOTS).sort((a, b) => a.name.localeCompare(b.name));
+  const parts = top.map((r, i) => ({ label: r.name, value: r.current, color: `var(--s${i + 1})` }));
+  const rest = ranked.slice(SLOTS);
+  if (rest.length) parts.push({ label: `Other (${rest.length})`, value: rest.reduce((t, r) => t + r.current, 0), color: "var(--other)" });
+  return parts;
+}
 
-export function DoughnutChart({ labels, values }) {
-  const data = {
-    labels,
-    datasets: [{ data: values, backgroundColor: labels.map((_, i) => COLORS[i % COLORS.length]), borderWidth: 0 }],
-  };
+export function DoughnutChart({ rows }) {
+  const parts = slices(rows);
+  const total = parts.reduce((t, p) => t + p.value, 0);
+  const gap = parts.length > 1 ? 0.5 : 0;
+  let start = 0;
+
   return (
-    <div className="doughnut">
-      <Doughnut data={data} options={{ animation: false, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 10 } } } }} />
+    <div className="donut">
+      <svg viewBox="0 0 120 120" role="img" aria-label="Portfolio allocation">
+        {parts.map((p) => {
+          const share = (p.value / total) * 100;
+          const circle = (
+            <circle
+              key={p.label} cx="60" cy="60" r="48" pathLength="100" fill="none" stroke={p.color} strokeWidth="18"
+              strokeDasharray={`${Math.max(share - gap, 0)} ${100 - Math.max(share - gap, 0)}`}
+              strokeDashoffset={-start} transform="rotate(-90 60 60)"
+            >
+              <title>{`${p.label}: ₹${fmt(p.value)} (${share.toFixed(1)}%)`}</title>
+            </circle>
+          );
+          start += share;
+          return circle;
+        })}
+        <text x="60" y="58" className="donut-total">₹{Math.round(total).toLocaleString("en-IN")}</text>
+        <text x="60" y="72" className="donut-caption">holdings</text>
+      </svg>
+      <ul>
+        {parts.map((p) => (
+          <li key={p.label}>
+            <i style={{ background: p.color }} />
+            <span>{p.label}</span>
+            <strong>{((p.value / total) * 100).toFixed(1)}%</strong>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

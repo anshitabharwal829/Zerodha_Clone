@@ -15,15 +15,16 @@ function Pricing() {
 
                 </div>
                 <div className='col-6 mb-5'>
-                    <div className='row text-center'>
-                        <div className='col border p-3 ' >
-                                <h1 className='mb-3'> ₹0 </h1>
-                                <p>Free equity delivery and <br /> direct mutual funds</p>
-                        </div>
-                        <div className='col border p-3 ' >
-                            <h1 className='mb-3'> ₹20 </h1>
-                                <p>Intraday and F&O</p>
-                        </div>
+                    <div className='row g-3 text-center'>
+                        {[["₹0", "Free equity delivery and direct mutual funds", "fa-piggy-bank", "#00b894"], ["₹20", "Intraday and F&O, per executed order", "fa-bolt", "#f47230"]].map(([price, label, icon, color]) => (
+                            <div className='col-sm-6' key={price}>
+                                <div className='card h-100 p-4 lift price-card' style={{ borderTopColor: color }}>
+                                    <i className={`fa-solid ${icon} fs-2 mb-3`} style={{ color }}></i>
+                                    <h2 className='display-5 fw-semibold'>{price}</h2>
+                                    <p className='text-muted mb-0'>{label}</p>
+                                </div>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </div>

@@ -1,0 +1,8 @@
+/* Categorical order is fixed; validated for both surfaces. */
+:root { --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2; --s8:#ec4647; --other:#9aa1ac; }
+.kite[data-theme="dark"] { --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263; --other:#6b7280; }
+
+.stack-bar { display: flex; gap: 2px; height: 16px; border-radius: 4px; overflow: hidden; margin: 8px 0 10px; }
+.stack-bar span { min-width: 3px; transition: flex-grow 0.4s; }
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0; margin: 0; font-size: 0.76rem; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }

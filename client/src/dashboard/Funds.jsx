@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 
 import { useData } from "./DataContext";
+import { DivergingBars, Gauge } from "./viz";
 import { api } from "../data/api";
 import { fmt } from "../data/format";
 
@@ -33,6 +34,7 @@ const Funds = () => {
       <div className="split">
         <section className="card-k">
           <h6>Equity</h6>
+          <Gauge ratio={state.cash + used > 0 ? used / (state.cash + used) : 0} label="margin used" />
           <p className="data"><span className="muted">Available margin</span> <strong className="profit">{fmt(state.cash)}</strong></p>
           <p className="data"><span className="muted">Used margin</span> <strong>{fmt(used)}</strong></p>
           <p className="data"><span className="muted">Total</span> <strong>{fmt(state.cash + used)}</strong></p>
@@ -48,6 +50,17 @@ const Funds = () => {
           ))}
         </section>
       </div>
+
+      <section className="card-k chart-block">
+        <h6>Recent money in and out (₹)</h6>
+        <DivergingBars
+          rows={state.ledger.slice(0, 8).map((l, i) => ({
+            label: `${i + 1}. ${l.type.toLowerCase()}`,
+            value: l.type === "WITHDRAW" ? -l.amount : l.amount,
+          }))}
+        />
+        <p className="muted scale-note">Newest first.</p>
+      </section>
     </>
   );
 };

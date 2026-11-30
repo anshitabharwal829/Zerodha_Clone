@@ -10,3 +10,4 @@
 .calculator small { opacity: 0.6; }
 .profit { color: #26a269; }
 .loss { color: #e5484d; }
+.calculator-caption { margin: 16px 0 0; font-weight: 600; }
